@@ -33,3 +33,5 @@ Matrix.query.count()
 ```
 Matrix.query.filter(Matrix.start.year > 2014).order_by(desc(Matrix.start.year)
 ```
+
+#To exit the Python Shell press CTRL + D in terminal #
