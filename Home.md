@@ -42,7 +42,7 @@ Matrix.query.join(Population).filter(Population.species_author=="Astragalus_alop
 Matrix.query.filter(Matrix.matrix_start_year > 2010).all()
 ```
 
-###Print the rows that have a matrix start year more than 2014 in descending order #
+###Print the rows that have a matrix start year more than 2014 in descending order (currently not working) #
 
 ```
 Matrix.query.filter(Matrix.start_year > 2014).order_by(desc(Matrix.start_year).all()
