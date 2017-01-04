@@ -22,16 +22,16 @@ To do this first we need to close the server (CTRL + C) and open the python shel
 python manage.py shell
 ```
 
-#How many matrices do we currently have in the database? #
+###How many matrices do we currently have in the database? #
 
 ```
 Matrix.query.count()
 ```
 
-#Print the rows that have a matrix start year more than 2014 in descending order #
+###Print the rows that have a matrix start year more than 2014 in descending order #
 
 ```
 Matrix.query.filter(Matrix.start.year > 2014).order_by(desc(Matrix.start.year)
 ```
 
-#To exit the Python Shell press CTRL + D in terminal #
+##To exit the Python Shell press CTRL + D in terminal #
