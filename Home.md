@@ -28,10 +28,24 @@ python manage.py shell
 Matrix.query.count()
 ```
 
+###Which matrices are available for the following species "Astragalus_alopecurus"#
+
+The matrices are within the matrix model, whilst the species names are within the population model, here we need to join them together.
+
+```
+Matrix.query.join(Population).filter(Population.species_author=="Astragalus_alopecurus").all()
+```
+
+###Print the matrix no. that have a matrix start year after 2010#
+
+```
+Matrix.query.filter(Matrix.matrix_start_year > 2010).all()
+```
+
 ###Print the rows that have a matrix start year more than 2014 in descending order #
 
 ```
-Matrix.query.filter(Matrix.start.year > 2014).order_by(desc(Matrix.start.year)
+Matrix.query.filter(Matrix.start_year > 2014).order_by(desc(Matrix.start_year).all()
 ```
 
 ##To exit the Python Shell press CTRL + D in terminal #
