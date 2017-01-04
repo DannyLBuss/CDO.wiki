@@ -1,0 +1,35 @@
+## How to restart the server locally after a few days off programming #
+
+Step 1. locate the database within your personal Sites folder
+Step 2. activate your virtual environment 
+Step 3. run the server
+
+```
+cd /Users/daniellebuss/Sites/demography_database
+source venv/bin/activate
+python manage.py runserver
+```
+
+The server is now ready to be opened locally in the web browser using the address given out by the terminal 
+
+##How to query the database from the terminal #
+
+It is nice to be able to understand the structure of the database, especially if you are unfamiliar to COMPADRE or/and programming, I am going to run you through some basic queries to help you get the hang of things. 
+
+To do this first we need to close the server (CTRL + C) and open the python shell in terminal
+
+```
+python manage.py shell
+```
+
+#How many matrices do we currently have in the database? #
+
+```
+Matrix.query.count()
+```
+
+#Print the rows that have a matrix start year more than 2014 in descending order #
+
+```
+Matrix.query.filter(Matrix.start.year > 2014).order_by(desc(Matrix.start.year)
+```
