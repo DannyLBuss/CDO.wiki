@@ -48,4 +48,8 @@ Matrix.query.filter(Matrix.matrix_start_year > 2010).all()
 Matrix.query.filter(Matrix.start_year > 2014).order_by(desc(Matrix.start_year).all()
 ```
 
+```
+Matrix.query.join(Matrix.population).join(Population.species).join(Species.taxonomies).filter(Taxonomy.species_author == "Astragalus_alopecurus").all()
+```
+
 ##To exit the Python Shell press CTRL + D in terminal #
