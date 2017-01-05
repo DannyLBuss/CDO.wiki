@@ -49,3 +49,21 @@ To open the current folder in a finder window use
 ```
 open .
 ```
+
+To open the virtual environment
+
+```
+source venv/bin/activate
+```
+
+To close the virtual environment
+
+```
+deactivate
+```
+
+To use a text editor within the command line 
+
+```
+sudo nano "name of text file"
+```
