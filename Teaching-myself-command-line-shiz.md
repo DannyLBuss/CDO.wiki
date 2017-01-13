@@ -20,6 +20,19 @@ To push my updates from my computer onto Git
 git push 
 ```
 
+To stash messy changes without committing them
+
+```
+git stash 
+```
+
+Output - Danielles-MacBook-Pro:demography_database daniellebuss$ git stash
+
+```
+Saved working directory and index state WIP on master: 0810773 POC for CSV output - just a little messy
+HEAD is now at 0810773 POC for CSV output - just a little messy
+```
+
 To view all the items within the wkdir I have open use
 
 ```
