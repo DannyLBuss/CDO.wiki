@@ -80,3 +80,5 @@ To use a text editor within the command line
 ```
 sudo nano "name of text file"
 ```
+
+To copy a file into a different working directory
