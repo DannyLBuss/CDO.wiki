@@ -80,6 +80,72 @@ def upgrade():
 
 ##How to add a new field to the database and API #
 
+When adding a new field, the field needs to be added to the following files: models.py; manage.py
+
+##Once you have added or removed a field, re-migrating the original data. #
+
+Once you have added or removed a field, you might want to re-migrate the original data. However, if you just run the migration commands you will append additional rows onto the existing data and will have duplicates. 
+
+1. First you need to drop the old data. To do this login to your local PHPmyAdmin at the following link (remember to replace username for your own): http://localhost/~yourusername/phpmyadmin/
+
+     * click on demog_compadre at the top of the left-hand column 
+     * click on operations in the top bar 
+     * click on Drop the database (DROP) - this is in red near the right of the screen under "Remove database"
+
+2. Now you need to re-create the database in PhPmyAdmin. 
+
+    * click on the PhPMyAdmin logo on the top left 
+    * click on databases
+    * under the create database title enter the following name into the database name textbox "demog_compadre"
+    * from the collation drop down choose "utf8_general_ci" and then click create database.
+
+3. Now you need to drop the migrations folder from the current database. Type the following command in the command line:
+
+```
+rm -r migrations/
+```
+
+4. Finally, 
+
+i) re-create the initial migration script and migrations folder 
+
+```
+python manage.py db init
+```
+
+ii) re-migrate the database from the command line/ terminal
+
+```
+python manage.py db migrate
+```
+
+iii) upgrade the database to make sure any changes are in place
+
+```
+python manage.py db upgrade
+```
+
+iv) migrate the meta-tables to update any changes to the meta-tables
+
+```
+python manage.py migrate_meta
+```
+
+v) a quick check before we migrate the csv (which puts all the data into the database). Check that the csv that you want to migrate matches the one listed in the csv_migrate_new function in the manage.py text file, in the example below we would be migrating a csv called comadre_migration_2017.csv). 
+
+```
+#@manager.command
+#def csv_migrate_new():
+    #import csv
+    #input_file = UnicodeDictReader(open("app/compadre/comadre_migration_2017.csv", "rU"))
+```
+
+vi) finally, migrate the csv, which puts all the data into the database 👍 
+
+```
+python manage.py csv_migrate_new
+```
+
 ##How to remove an existing field that is no longer relevant #
 
 ##How to query the database from the terminal #
