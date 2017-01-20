@@ -97,6 +97,98 @@ def upgrade():
 
 When adding a new field, the field needs to be added to the following files: models.py; manage.py
 
+1. Open the models.py text file     ~/Sites/demography_database/app/user_guide/models.py
+2. Locate the parent model of the field you are adding. In this example, I am adding the boolean (TRUE/FALSE) field of invasive status for each species. Species is therefore the parent model and the field in the csv is called species_gisd_status. Each parent model follows the word class so I can search for "class Species". The correct part of the file will look like this: 
+
+```
+class Species(db.Model):
+    query_class = VersionQuery
+    __tablename__ = 'species'
+    id = db.Column(db.Integer, primary_key=True)
+    species_accepted = db.Column(db.String(64))
+    species_common = db.Column(db.String(200))
+```
+
+To add my field I would type this: 
+
+```
+species_gisd_status = db.Column(db.Boolean())
+```
+
+My Species parent model example would now contain 3 fields, species_accepted, species_common and species_gisd_status and look like this: 
+
+```
+class Species(db.Model):
+    query_class = VersionQuery
+    __tablename__ = 'species'
+    id = db.Column(db.Integer, primary_key=True)
+    species_accepted = db.Column(db.String(64))
+    species_gisd_status = db.Column(db.Boolean())
+    species_common = db.Column(db.String(200))
+```
+
+For information, species_accepted and species_common are both string fields with character limits. Here, species_common can only be up to 200 characters, whilst species_accepted can be up to 64. I have highlighted some different types of data types using examples from fields in our database in the section below. 
+
+3. add to the JSON for the API this can also be located within the parent model found in models.py 
+
+If you scroll down slightly within the Species parent model under class Species, you will find the following syntax: 
+
+```
+def to_json(self, key):
+        species = {
+            'request_url' : url_for('api.get_one_entry', id=self.id, model='species', key=key,
+                                      _external=False),
+            'data' : {
+                'species_accepted': self.species_accepted,
+                'taxonomy' : [taxonomy.to_json_simple(key) for taxonomy in self.taxonomies][0],
+                'traits' : [trait.to_json_simple(key) for trait in self.traits],
+            }
+        }
+```
+
+Add this within the data part:
+
+```
+'species_gisd_status': self.species_gisd_status,
+```
+
+It should now look like this: 
+
+```
+def to_json(self, key):
+        species = {
+            'request_url' : url_for('api.get_one_entry', id=self.id, model='species', key=key,
+                                      _external=False),
+            'data' : {
+                'species_accepted': self.species_accepted,
+                'species_gisd_status': self.species_gisd_status,
+                'taxonomy' : [taxonomy.to_json_simple(key) for taxonomy in self.taxonomies][0],
+                'traits' : [trait.to_json_simple(key) for trait in self.traits],
+            }
+        }
+```
+
+The JSON needs completing for each field and also for each model this parent model "Species" is related too. In the example above, the JSON for the relationship between the Species model and the Taxonomy model is represented by: 
+
+```
+'taxonomy' : [taxonomy.to_json_simple(key) for taxonomy in self.taxonomies][0],
+```
+
+Whilst, the individual field species_accepted is represented by: 
+
+```
+'species_accepted': self.species_accepted,
+```
+
+##There are many different data types that each field can take. Here are some examples from our database: #
+
+```
+species_accepted = db.Column(db.String(64))
+iucn_status_id = db.Column(db.Integer, db.ForeignKey('iucn_status.id'))
+gbif_taxon_key = db.Column(db.Integer)
+image_path = db.Column(db.Text)
+```
+
 ##Once you have added or removed a field, re-migrating the original data. #
 
 Once you have added or removed a field, you might want to re-migrate the original data. However, if you just run the migration commands you will append additional rows onto the existing data and will have duplicates. 
