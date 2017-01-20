@@ -24,6 +24,21 @@ python manage.py upgrade
 OperationalError: (OperationalError) (1045, "Access denied for user 'root'@'localhost' (using password: YES)") None None
 ```
 
+This error comes about when multiple users are locally contributing to the project and running a mirror on each of their local servers. This means passwords are different depending on what system you are running from and who the collaborative user is. Therefore it is a simple fix, as you just need to enter your personal password into the config.py text file. 
+
+* Open the config.py text file     ~/Sites/demography_database/config.py 
+* Find the following syntax and enter your mysql password that you set up when you installed mysql on your system where I have typed enterpasswordhere..... leave the @localhost etc. 
+
+```
+class DevelopmentConfig(Config):
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DEV_DATABASE_URL') or \
+        'mysql://root:enterpasswordhere@localhost/demog_compadre'
+``` 
+
+* Save the file
+
+
 ##How to deal with the following super long migration error code that involves dropping fields by hand in PHPmyAdmin..... #
 
 ```
