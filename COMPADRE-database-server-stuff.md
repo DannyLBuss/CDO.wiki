@@ -180,6 +180,44 @@ Whilst, the individual field species_accepted is represented by:
 'species_accepted': self.species_accepted,
 ```
 
+4. Next, we need to add this new field "species_gisd_status" to the migration script 
+
+* Open the manage.py text file 
+* Locate the @manager.command def submit_new
+
+For info, this function is asking whether the species_accepted already exists or not in the Species model and if it doesn't it is adding the information about this species. 
+
+```
+species = Species.query.filter_by(species_accepted=data["species_accepted"]).first()
+
+    if species == None:
+        species = Species(species_accepted=data["species_accepted"])        
+        species.gbif_taxon_key = data["species_gbif_taxon_key"]
+        species.species_iucn_taxonid = data["species_iucn_taxonid"]
+        species.species_accepted = data["species_accepted"]       
+```
+
+Here, we need to add the boolean field of species_gisd_status, insert: 
+
+```
+species.species_gisd_status = 1 if data["species_gisd_status"] else 0
+```
+
+The data should now look like this: 
+
+```
+species = Species.query.filter_by(species_accepted=data["species_accepted"]).first()
+
+    if species == None:
+        species = Species(species_accepted=data["species_accepted"])        
+        species.gbif_taxon_key = data["species_gbif_taxon_key"]
+        species.species_iucn_taxonid = data["species_iucn_taxonid"]
+        species.species_accepted = data["species_accepted"] 
+        species.species_gisd_status = 1 if data["species_gisd_status"] else 0
+```
+
+As gisd is boolean, it is saying if there is data put 1 and if not put 0 aka TRUE FALSE 
+
 ##There are many different data types that each field can take. Here are some examples from our database: #
 
 ```
