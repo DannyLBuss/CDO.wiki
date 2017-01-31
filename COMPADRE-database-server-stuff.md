@@ -12,7 +12,36 @@ python manage.py runserver
 
 The server is now ready to be opened locally in the web browser using the address given out by the terminal 
 
-##How to update the migration scripts or database after changes have been made to key files, for example models.py or manage.py #
+##How to update the migration scripts or database after changes have been made to key files, for example models.py or manage.py (new) #
+
+1. log into PhP my admin and drop the database (demog_compadre)
+2. create a new database called demog_compadre - utf-8 general ci
+3. on the terminal access your sites database folder:
+
+```cd /Users/enterUsername/Sites/demography_database```
+
+4. load the virtual environment:
+
+```source venv/bin/activate```
+
+5. remove the migrations folder (!!MAC only, google correct code for windows!!):
+
+```rm -r migrations```
+
+6. check you have all the current requirements:
+
+```pip install -r requirements/common.txt```
+
+7. use the deploy command to migrate the database:
+
+```python manage.py deploy```
+
+8. add the data: 
+
+```python manage.py migrate_all```
+
+
+##How to update the migration scripts or database after changes have been made to key files, for example models.py or manage.py (old) #
 
 ```
 python manage.py upgrade
