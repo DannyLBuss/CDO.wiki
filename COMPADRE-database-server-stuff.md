@@ -351,6 +351,11 @@ Matrix.query.join(Population).filter(Population.species_author=="Astragalus_alop
 ```
 Matrix.query.filter(Matrix.matrix_start_year > 2010).all()
 ```
+###Print the number of populations that have not yet been released (assigned a version)
+
+```
+Population.query.join(Database).filter(Database.database_master_version=="X").count()
+```
 
 ###Print the rows that have a matrix start year more than 2014 in descending order (currently not working) #
 
