@@ -351,6 +351,11 @@ Matrix.query.join(Population).filter(Population.species_author=="Astragalus_alop
 ```
 Matrix.query.filter(Matrix.matrix_start_year > 2010).all()
 ```
+
+###Print the number of matrices that have not yet been released yet for COMADRE 
+```
+Matrix.query.join(Matrix.population).join(Population).join(Population.database).join(Database).filter(Database.database_master_version=="X").join(Population.species).join(Species).join(Species.taxonomy).join(Taxonomy).filter(Taxonomy.kingdom=="Animalia").count()
+```
 ###Print the number of populations that have not yet been released (assigned a version)
 
 ```
